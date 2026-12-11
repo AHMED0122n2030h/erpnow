@@ -1,0 +1,26 @@
+{
+  "name": "ERPNOW — نظام إدارة أعمال",
+  "short_name": "ERPNOW",
+  "description": "نظام إدارة أعمال عربي: كاشير وفواتير ومخزون وتقارير — يشتغل أوف لاين.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./pwa.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f3d5c",
+  "theme_color": "#0f3d5c",
+  "categories": [
+    "business",
+    "productivity",
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
