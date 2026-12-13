@@ -1,0 +1,65 @@
+/* CIDG — أنماط الوضع الإنجليزي (LTR) وزر تبديل اللغة
+   العربية هي الأساس؛ هذه الملف لا يعمل إلا عندما يكون اتجاه الصفحة ltr. */
+
+/* زر التبديل في الشريط العلوي */
+.cidg-lang-btn {
+  display: inline-flex; align-items: center; gap: 0; height: 26px; padding: 0 2px;
+  border: 1px solid #d9d2cc; border-radius: 6px; background: #fff; cursor: pointer;
+  font: 600 11px/1 "Segoe UI", system-ui, Arial, sans-serif; color: #6b6b6b; direction: ltr;
+  overflow: hidden; flex: 0 0 auto;
+}
+.cidg-lang-btn span { padding: 0 6px; line-height: 24px; }
+.cidg-lang-btn span.on { background: #F06300; color: #fff; border-radius: 4px; }
+.cidg-lang-btn:hover { border-color: #F06300; }
+.odl-foot .cidg-lang-btn { height: 30px; }
+.odl-foot .cidg-lang-btn span { line-height: 28px; }
+
+/* خط لاتيني واضح في الوضع الإنجليزي */
+html.lang-en body,
+html.lang-en button,
+html.lang-en input,
+html.lang-en select,
+html.lang-en textarea,
+html.lang-en .od,
+html.lang-en .odl-card {
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* محاذاة النصوص والجداول */
+html[dir=ltr] th,
+html[dir=ltr] .od-tbl th,
+html[dir=ltr] .ai-bot th,
+html[dir=ltr] table th { text-align: left; }
+html[dir=ltr] .brand small { text-align: left; }
+html[dir=ltr] .hbar b { text-align: right; }
+html[dir=ltr] .ex-b time { text-align: right; }
+html[dir=ltr] .dg-card { text-align: left; }
+html[dir=ltr] .ai-bot td { text-align: left; }
+
+/* الأرقام تبقى بمحاذاة يمين في كل اللغات (أعمدة المبالغ) */
+html[dir=ltr] .num, html[dir=ltr] .money, html[dir=ltr] td.num { text-align: right; }
+
+/* ترويسات الصفحات وأزرار الإجراءات */
+html[dir=ltr] .page-head,
+html[dir=ltr] .od-page-head { direction: ltr; }
+
+/* الحقول التي تُكتب بالأرقام تبقى ltr */
+html[dir=ltr] input[type=number],
+html[dir=ltr] input[type=tel],
+html[dir=ltr] input[type=email] { direction: ltr; }
+
+/* الوضع الإنجليزي: مسافات الرموز والأيقونات */
+html[dir=ltr] .oi { direction: ltr; }
+
+/* علامات الترقيم في الوضع الإنجليزي: تُعرض الأسطر بالاتجاه اللاتيني */
+html[dir=ltr] .odl-forgot,
+html[dir=ltr] .odl-lbl,
+html[dir=ltr] .odl-ver,
+html[dir=ltr] .odl-note,
+html[dir=ltr] .odl-err,
+html[dir=ltr] .odl-demo-g,
+html[dir=ltr] .odl-demo-row,
+html[dir=ltr] .auth-card p,
+html[dir=ltr] .field label,
+html[dir=ltr] .kv dt,
+html[dir=ltr] .kv dd { direction: ltr; unicode-bidi: isolate; }

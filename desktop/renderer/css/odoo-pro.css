@@ -1,0 +1,131 @@
+/* ============================================================
+   طبقة السلوك — عناصر واجهة من مفردات أودو نفسها
+   ============================================================ */
+.od-cp-acts .pro-colbtn{height:26px;padding:0 8px;border:1px solid var(--od-border-color,#DEE2E6);background:#fff;border-radius:3px;color:#495057;display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;cursor:pointer}
+.od-cp-acts .pro-colbtn:hover{background:#F8F9FA;color:#D95800}
+.pro-off{display:none !important}
+.pro-archived{opacity:.5}
+.pro-archived td{text-decoration:line-through}
+
+/* قوائم منبثقة: الظل مسموح هنا فقط */
+.pro-pop,.pro-ctx{position:fixed;z-index:9999;background:#fff;border:1px solid #DEE2E6;border-radius:4px;box-shadow:0 6px 18px rgba(33,37,41,.14);font-size:13px;color:#212529}
+.pro-pop{min-width:210px;padding:4px 0;max-height:60vh;overflow:auto}
+.pro-pop .ttl{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#495057;padding:7px 12px 5px;font-weight:700}
+.pro-pop label{display:flex;align-items:center;gap:8px;padding:5px 12px;cursor:pointer}
+.pro-pop label:hover{background:#F8F9FA}
+.pro-pop .ft{border-top:1px solid #DEE2E6;margin-top:4px;padding-top:3px}
+.pro-pop .ft button{width:100%;text-align:start;background:none;border:0;padding:6px 12px;font:inherit;cursor:pointer;color:#D95800}
+.pro-ctx{min-width:196px;padding:4px 0}
+.pro-ctx button{display:block;width:100%;text-align:start;background:none;border:0;padding:6px 14px;font:inherit;cursor:pointer;color:#212529}
+.pro-ctx button:hover{background:#F1F3F5}
+.pro-ctx .sep{height:1px;background:#DEE2E6;margin:4px 0}
+.pro-ctx .danger{color:#B3261E}
+
+/* شريط التحديد الجماعي */
+.od-selbar{display:flex;align-items:center;gap:10px}
+.od-selbar .pro-bulk{display:inline-flex;gap:4px;margin-inline-start:auto;padding-inline-end:6px}
+.od-selbar .pro-bulk button{height:22px;padding:0 8px;border:1px solid #DEE2E6;background:#fff;border-radius:3px;font:inherit;font-size:12px;color:#495057;cursor:pointer}
+.od-selbar .pro-bulk button:hover{background:#F8F9FA;color:#D95800;border-color:#F06300}
+.od-selbar .pro-bulk button.danger:hover{color:#B3261E;border-color:#B3261E}
+
+/* لوحة الأوامر */
+#pro-pal{position:fixed;inset:0;z-index:10000;background:rgba(33,37,41,.32);display:flex;align-items:flex-start;justify-content:center;padding-top:11vh}
+#pro-pal .box{width:min(620px,92vw);background:#fff;border:1px solid #DEE2E6;border-radius:5px;box-shadow:0 14px 40px rgba(33,37,41,.25);overflow:hidden}
+#pro-pal input{width:100%;border:0;border-bottom:1px solid #DEE2E6;padding:13px 16px;font:inherit;font-size:15px;outline:none}
+#pro-pal .list{max-height:46vh;overflow:auto}
+#pro-pal .list button{display:flex;gap:10px;align-items:center;width:100%;text-align:start;border:0;background:none;padding:8px 16px;font:inherit;cursor:pointer}
+#pro-pal .list button.on{background:#FDEFE5}
+#pro-pal .list .g{font-size:11px;color:#6C757D;min-width:62px}
+#pro-pal .none{padding:14px 16px;color:#6C757D;font-size:13px}
+#pro-pal .hint{display:flex;gap:16px;padding:7px 16px;border-top:1px solid #DEE2E6;font-size:11px;color:#6C757D}
+
+/* وضع التعديل */
+.pro-editbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pro-editbar .lbl{font-size:12px;color:#7A4E00;background:#FFF6D6;border:1px solid #EFDFA6;border-radius:3px;padding:3px 8px}
+body.pro-dirty .pro-editbar .lbl{color:#A3221A;background:#FDEAE8;border-color:#F0C4BF}
+.pro-in{width:100%;border:1px solid #BFC6CE;border-radius:3px;padding:5px 8px;font:inherit;font-size:14px;background:#fff;color:#212529}
+.pro-in:focus{outline:1px solid #F06300;outline-offset:0;border-color:#F06300}
+body.pro-edit .od-sheet .od-fld .v{padding:0}
+body.pro-edit .od-sheet{background:#FFFDF7}
+
+/* المحادثة */
+.pro-composer{border:1px solid #DEE2E6;border-radius:4px;margin:0 0 10px;background:#fff;overflow:hidden}
+.pro-composer .btns{display:flex}
+.pro-composer .btns button{flex:1;border:0;border-inline-end:1px solid #DEE2E6;background:none;padding:7px 4px;font:inherit;font-size:12px;color:#495057;cursor:pointer}
+.pro-composer .btns button:last-child{border-inline-end:0}
+.pro-composer .btns button:hover{background:#F8F9FA;color:#D95800}
+.pro-chform{padding:8px;border-top:1px solid #DEE2E6}
+.pro-chform textarea{width:100%;border:1px solid #DEE2E6;border-radius:3px;padding:6px 8px;font:inherit;font-size:13px;resize:vertical;color:#212529}
+.pro-chform .acts{display:flex;gap:6px;margin-top:6px}
+.pro-log .tx{color:#212529}
+
+/* حالات فارغة وتحميل */
+.pro-empty{padding:30px 16px;text-align:start}
+.pro-empty .t{font-size:14px;font-weight:600;color:#212529}
+.pro-empty .s{font-size:13px;color:#6C757D;margin-top:4px}
+.pro-conf{margin:0;font-size:14px;line-height:1.6}
+body.pro-busy .od-body::after{content:"";position:fixed;top:46px;left:0;height:2px;background:#F06300;animation:probar .42s ease-out both;z-index:9998}
+@keyframes probar{from{width:0}to{width:100%}}
+
+/* الهاتف */
+@media (max-width:767px){
+  .od-cp-acts .pro-colbtn{height:28px;font-size:11.5px}
+  .od-selbar{flex-wrap:wrap}
+  .od-selbar .pro-bulk{margin-inline-start:0;width:100%}
+  #pro-pal{padding-top:6vh}
+  #pro-pal .box{width:94vw}
+  .pro-pop,.pro-ctx{max-width:92vw}
+}
+
+/* زر المزيد في شريط القوائم */
+.od-menus .od-more{height:46px;padding:0 10px;border:0;background:none;font:inherit;font-size:13px;color:#495057;cursor:pointer;white-space:nowrap}
+.od-menus .od-more:hover{color:#D95800}
+.od-menus{overflow:hidden}
+
+/* بطاقات الجداول القديمة على الهاتف */
+@media (max-width:767px){
+  .od-body .tbl-wrap>table.pro-cards,.od-body table.pro-cards{display:block;width:100%;min-width:0!important;max-width:100%;border-collapse:separate}
+  .pro-cards thead{display:none}
+  .pro-cards tbody{display:block;width:100%}
+  .pro-cards tbody tr{display:block;padding:10px 12px;border-bottom:1px solid #DEE2E6}
+  .pro-cards tbody tr:hover{background:transparent}
+  .pro-cards tbody td{display:flex;align-items:center;justify-content:space-between;gap:12px;width:auto;padding:2px 0;border:0;font-size:14px;white-space:normal;max-width:none;text-align:start}
+  .pro-cards tbody td[data-label]:not([data-label=""])::before{content:attr(data-label);color:#6C757D;font-size:12px;flex:0 0 auto}
+  .pro-cards tbody td[colspan]{display:block}
+  .pro-cards tbody td:empty{display:none}
+  .od-body .tbl-wrap{overflow-x:visible}
+}
+
+/* التقارير */
+.rpt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:0;border:1px solid #DEE2E6;border-radius:4px;margin:12px 0 0;background:#fff}
+.rpt-card{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #DEE2E6;border-inline-end:1px solid #DEE2E6;text-decoration:none;color:#212529}
+.rpt-card:hover{background:#F8F9FA}
+.rpt-card .ri{color:#C24E00;flex:0 0 auto}
+.rpt-card .rb{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+.rpt-card .rb b{font-size:14px;font-weight:600}
+.rpt-card .rb span{font-size:12px;color:#6C757D}
+.rpt-card .rv{font-size:13px;font-variant-numeric:tabular-nums;color:#212529;white-space:nowrap}
+.rpt-note{margin:12px 2px;font-size:12px;color:#6C757D}
+.rpt-dates{display:inline-flex;align-items:center;gap:6px;margin-inline-end:8px}
+.rpt-dates label{font-size:12px;color:#6C757D}
+.rpt-dates input{height:28px;border:1px solid #CED4DA;border-radius:3px;padding:0 6px;font:inherit;font-size:13px;background:#fff;color:#212529}
+.od-cp-btn.on{background:#FDF0E6;border-color:#C24E00;color:#8A3A00}
+.od-tbl td .neg{color:#B3261E}
+@media (max-width:767px){
+  .rpt-grid{grid-template-columns:1fr}
+  .rpt-dates{display:flex;width:100%;flex-wrap:wrap;margin:0 0 6px}
+  .rpt-dates input{flex:1 1 120px;min-width:0}
+}
+.rpt-head{padding:2px 2px 0}
+.rpt-head h2{margin:6px 0 2px;font-size:19px;font-weight:600;color:#212529}
+.rpt-head p{margin:0 0 2px;font-size:12px;color:#6C757D}
+.hm-coblock{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:18px 2px 6px;padding:10px 14px;border-top:1px solid #DEE2E6;font-size:12px;color:#6C757D}
+.hm-coblock b{color:#212529;font-size:12.5px}
+@media (max-width:767px){.hm-coblock{flex-direction:column;align-items:flex-start;gap:3px;font-size:11.5px}}
+
+/* قائمة «المزيد» المنسدلة */
+.pro-pop.pro-more-pop{min-width:230px;max-height:min(70vh,420px);overflow:auto;padding:4px 0}
+.pro-pop .pro-more{display:flex;flex-direction:column}
+.pro-pop .pro-more-i{display:block;padding:7px 14px;color:#212529;text-decoration:none;white-space:nowrap;border-radius:3px}
+.pro-pop .pro-more-i:hover{background:#F1F3F5;color:#8c1d21}
+.pro-more[aria-expanded="true"]{background:rgba(0,0,0,.06)}

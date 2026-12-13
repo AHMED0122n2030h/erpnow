@@ -1,0 +1,84 @@
+/* ===== شاشة الدخول التجريبية ===== */
+html.dg-open, html.dg-open body { overflow: hidden !important; }
+#demo-gate{position:fixed;inset:0;z-index:99990;overflow:auto;direction:rtl;
+  background:#F8F9FA;
+  font-family:Tajawal,system-ui,sans-serif;color:#f3ece6;padding:34px 20px 48px}
+#demo-gate:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
+  background-image:none;background-size:340px 340px,260px 260px}
+.dg-panel{position:relative;max-width:1180px;margin:0 auto}
+.dg-head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.dg-logo{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(160deg,#8c1d21,#5d1214);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.dg-head h1{font-size:26px;margin:0;font-weight:800;letter-spacing:.2px}
+.dg-head h1 span{font-weight:500;opacity:.75;font-size:19px}
+.dg-head p{margin:4px 0 0;font-size:14px;opacity:.7}
+.dg-note{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.7;margin-bottom:22px}
+.dg-note b{color:#f0c987}
+.dg-sec{margin-bottom:18px}
+.dg-sec h3{font-size:14px;font-weight:700;opacity:.62;margin:0 4px 10px}
+.dg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:11px}
+.dg-card{position:relative;display:flex;flex-direction:column;gap:3px;text-align:right;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:14px 15px 13px;
+  color:#f6efe9;font-family:inherit;transition:.16s ease;backdrop-filter:blur(6px)}
+.dg-card:hover{background:rgba(255,255,255,.13);border-color:rgba(240,201,135,.55);transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.dg-card.busy{opacity:.55;pointer-events:none}
+.dg-role{font-size:13px;font-weight:800;color:#f0c987}
+.dg-name{font-size:16px;font-weight:700}
+.dg-mail{font-size:12px;opacity:.66;font-family:ui-monospace,monospace}
+.dg-branch{font-size:11.5px;opacity:.5}
+.dg-go{position:absolute;top:13px;left:14px;font-size:12px;opacity:0;transition:.16s;color:#f0c987;font-weight:700}
+.dg-card:hover .dg-go{opacity:1}
+.dg-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.dg-link{background:none;border:none;color:#f0c987;font-family:inherit;font-size:13.5px;cursor:pointer;padding:0;text-decoration:underline;opacity:.85}
+.dg-link:hover{opacity:1}
+.dg-tiny{font-size:11.5px;opacity:.45;margin-inline-start:auto}
+
+/* ===== مساعد AI ===== */
+#ai-fab{position:fixed;left:18px;bottom:18px;z-index:99980;display:flex;align-items:center;gap:8px;
+  background:linear-gradient(160deg,#8c1d21,#651417);color:#fff;border:none;border-radius:30px;padding:12px 18px;
+  font-family:Tajawal,sans-serif;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 12px 28px rgba(140,29,33,.42)}
+#ai-fab:hover{filter:brightness(1.08)}
+#ai-fab .dot{width:8px;height:8px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 0 4px rgba(126,226,168,.22)}
+#ai-panel{position:fixed;left:18px;bottom:74px;width:392px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 110px);
+  background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(30,15,17,.28);z-index:99981;display:none;flex-direction:column;
+  font-family:Tajawal,sans-serif;overflow:hidden;border:1px solid #e9e1da}
+#ai-panel.open{display:flex}
+.ai-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(160deg,#8c1d21,#651417);color:#fff}
+.ai-head b{font-size:15px}
+.ai-head small{opacity:.8;font-size:11.5px;display:block;font-weight:400}
+.ai-head .x{margin-inline-start:auto;background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:9px;cursor:pointer;font-size:16px}
+.ai-body{flex:1;overflow:auto;padding:14px;background:#faf7f4;display:flex;flex-direction:column;gap:10px}
+.ai-msg{max-width:92%;padding:10px 12px;border-radius:14px;font-size:13.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.ai-bot{background:#fff;border:1px solid #eee5dd;border-radius:14px 14px 14px 4px;align-self:flex-start;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.ai-me{background:#8c1d21;color:#fff;border-radius:14px 14px 4px 14px;align-self:flex-end}
+.ai-bot .ai-big{font-size:19px;font-weight:800;color:#8c1d21;display:block;margin:2px 0 6px}
+.ai-bot table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}
+.ai-bot th,.ai-bot td{border-bottom:1px solid #f0e8e1;padding:5px 4px;text-align:right;background:transparent!important}
+.ai-bot th{color:#8a7b72!important;font-weight:700;font-size:11.5px;background:transparent!important}
+.ai-bot .src{display:block;margin-top:8px;font-size:10.5px;color:#a99c93}
+.ai-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#fff;border-top:1px solid #f2eae4}
+.ai-chip{background:#f7f1ec;border:1px solid #ece0d6;color:#6d4a44;border-radius:20px;padding:5px 10px;font-size:11.5px;font-family:inherit;cursor:pointer}
+.ai-chip:hover{background:#f0e2d8}
+.ai-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #f2eae4;background:#fff}
+.ai-in input{flex:1;border:1px solid #e6dcd3;border-radius:11px;padding:10px 12px;font-family:inherit;font-size:13.5px;outline:none}
+.ai-in input:focus{border-color:#8c1d21}
+.ai-in button{background:#8c1d21;color:#fff;border:none;border-radius:11px;padding:0 16px;font-family:inherit;font-weight:700;cursor:pointer;font-size:13.5px}
+.ai-in button:disabled{opacity:.5;cursor:default}
+@media(max-width:520px){#ai-panel{left:8px;right:8px;width:auto;bottom:70px;height:70vh}#ai-fab{left:10px;bottom:10px}}
+
+#demo-badge{position:fixed;left:50%;transform:translateX(-50%);bottom:9px;z-index:99970;background:rgba(140,29,33,.9);color:#fff;font-family:Tajawal,sans-serif;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.16);pointer-events:none;opacity:.85}
+
+@media(max-width:760px){#demo-badge{display:none}}
+
+/* ===== توافق الجوال (390px) ===== */
+html,body{max-width:100%;overflow-x:hidden}
+.content,.main,.shell{max-width:100%}
+.tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+.tbl-wrap>table{min-width:520px}
+#app img,#app svg{max-width:100%}
+@media(max-width:520px){
+  .page-head h1{font-size:20px}
+  .content{padding:14px 12px 40px}
+  .topbar{padding-inline:10px}
+  .card{padding:14px}
+  #ai-fab{bottom:12px;left:10px;padding:10px 14px;font-size:14px}
+}

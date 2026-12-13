@@ -1,0 +1,357 @@
+/* ============================================================================
+   Odoo 20.0 backend design tokens
+   ----------------------------------------------------------------------------
+   Every value below is read from the Odoo 20.0 source tree (branch 20.0),
+   not eyeballed. Source files are named per block so a value can be re-checked.
+
+     addons/web/static/src/scss/primary_variables.scss
+     addons/web/static/src/scss/secondary_variables.scss
+     addons/web/static/src/scss/bootstrap_overridden.scss
+     addons/web/static/src/webclient/navbar/navbar.variables.scss
+     addons/web/static/src/search/control_panel/control_panel.variables.scss
+     addons/web/static/src/search/search_bar/search_bar.variables.scss
+     addons/web/static/src/views/list/list_renderer.scss
+     addons/web/static/src/views/form/form.variables.scss
+     addons/web/static/src/views/kanban/kanban.variables.scss
+     addons/web/static/src/views/fields/statusbar/statusbar_field.variables.scss
+     addons/web/static/src/core/colors/colors.js
+     addons/mail/static/src/core/common/primary_variables.scss
+
+   Conventions
+   - Prefix --od- (odoo derived). Where Odoo derives a colour with a Sass
+     function (darken, mix), the result is written out so plain CSS can use it.
+   - Brand defaults to the Enterprise palette (#714B67). Switch to Community
+     with [data-brand="community"] on <html>, or override --od-brand alone.
+   - Breakpoints are listed as variables for JavaScript use, because CSS
+     variables cannot be read inside @media queries.
+   ========================================================================== */
+
+:root {
+  /* 1. Brand and action
+     primary_variables.scss: $o-enterprise-color, $o-community-color,
+     $o-enterprise-action-color, $o-brand-primary, $o-action */
+  --od-brand: #714B67;
+  --od-brand-hover: #66445D;          /* darken(brand, 10%) */
+  --od-brand-active-border: #5A3C52;  /* darken(brand, 20%) */
+  --od-link: #6B4762;                 /* darken(brand, 5%) */
+  --od-action: #017E84;               /* Enterprise action colour */
+  --od-brand-secondary: #8F8F8F;
+  --od-brand-light-secondary: #F8F9FA;
+
+  /* Component active state: selected row, active tab, pressed button */
+  --od-component-active-bg: #C7E0E2;       /* mix(action, gray-100, 20%) */
+  --od-component-active-bg-brand: #DDD6DD; /* mix(brand, gray-100, 20%) */
+  --od-component-active-border: var(--od-action);
+  --od-component-active-color: #000000;
+
+  /* 2. Grey scale: the whole neutral system */
+  --od-gray-100: #F8F9FA;
+  --od-gray-200: #E9ECEF;
+  --od-gray-300: #DEE2E6;
+  --od-gray-400: #CED4DA;
+  --od-gray-500: #ADB5BD;
+  --od-gray-600: #6C757D;
+  --od-gray-700: #495057;
+  --od-gray-800: #343A40;
+  --od-gray-900: #212529;
+  --od-white: #FFFFFF;
+  --od-black: #000000;
+
+  /* 3. Semantic colours and their text-safe variants */
+  --od-success: #28A745;
+  --od-success-text: #008818;
+  --od-info: #17A2B8;
+  --od-info-text: #0180A5;
+  --od-warning: #FFAC00;
+  --od-warning-text: #9A6B01;
+  --od-danger: #DC3545;
+  --od-danger-text: #D23F3A;
+  --od-favorite: #F3CC00;
+  --od-code: #D2317B;
+
+  /* 4. Surfaces, borders, text */
+  --od-bg-view: #FFFFFF;
+  --od-bg-app: #F8F9FA;
+  --od-bg-chatter: #F9FAFB;
+  --od-border-color: #DEE2E6;
+  --od-form-separator: #E6E6E6;
+  --od-text: #212529;
+  --od-text-heading: #000000;
+  --od-text-muted: rgba(73, 80, 87, 0.76);
+  --od-text-label: #212529;
+  --od-shadow-color: #303030;
+  --od-opacity-disabled: 0.5;
+  --od-opacity-muted: 0.76;
+
+  /* 5. Tag and badge palette: border / background / text, 12 hues */
+  --od-tag-1-border: #8F8F8F; --od-tag-1-bg: #D7D7D7; --od-tag-1-text: #3D3D3D;
+  --od-tag-2-border: #D76A58; --od-tag-2-bg: #FEDBD5; --od-tag-2-text: #6B1F15;
+  --od-tag-3-border: #CC7724; --od-tag-3-bg: #FEDEC5; --od-tag-3-text: #5C3003;
+  --od-tag-4-border: #C09910; --od-tag-4-bg: #F4DC9D; --od-tag-4-text: #4C3B04;
+  --od-tag-5-border: #179DC5; --od-tag-5-bg: #C2ECFE; --od-tag-5-text: #044457;
+  --od-tag-6-border: #B271C6; --od-tag-6-bg: #EBCAF6; --od-tag-6-text: #542662;
+  --od-tag-7-border: #AF8563; --od-tag-7-bg: #F2E1D4; --od-tag-7-text: #4D3827;
+  --od-tag-8-border: #17A49D; --od-tag-8-bg: #AEF4EE; --od-tag-8-text: #034744;
+  --od-tag-9-border: #5D8EE4; --od-tag-9-bg: #C3D9FE; --od-tag-9-text: #193A76;
+  --od-tag-10-border: #D06792; --od-tag-10-bg: #FEC5D9; --od-tag-10-text: #671D3F;
+  --od-tag-11-border: #4CA65A; --od-tag-11-bg: #BAE5BD; --od-tag-11-text: #044B18;
+  --od-tag-12-border: #8F7EDE; --od-tag-12-bg: #E4E1FE; --od-tag-12-text: #3E2F72;
+
+  /* 6. Chart palettes (graphs and pivots), light scheme */
+  --od-chart-1: #36A2EB;
+  --od-chart-2: #FF6384;
+  --od-chart-3: #4BC0C0;
+  --od-chart-4: #FF9F40;
+  --od-chart-5: #9C6DF4;
+  --od-chart-6: #FFCD56;
+  --od-chart-grid: rgba(0, 0, 0, 0.1);
+  --od-chart-label: #111827;
+  --od-chart-nodata: #F0F0F0;
+
+  /* 7. Typography */
+  --od-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Ubuntu, "Noto Sans", Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --od-font-headings: "SF Pro Display", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, sans-serif;
+  --od-font-mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+  --od-font-arabic: "Noto Sans Arabic", "IBM Plex Sans Arabic", "Segoe UI",
+    Tahoma, var(--od-font-sans);
+
+  --od-font-size-base: 14px;
+  --od-font-size-sm: 13px;
+  --od-font-size-xs: 12px;
+  --od-font-size-touch: 16px;
+  --od-font-size-label: 11px;
+  --od-label-size-factor: 0.8;
+
+  --od-line-height: 1.5;
+  --od-line-height-sm: 1.25;
+  --od-line-height-lg: 2;
+  --od-line-size: 21px;
+
+  --od-weight-normal: 400;
+  --od-weight-medium: 500;
+  --od-weight-bold: 700;
+
+  --od-h1: 28px;
+  --od-h2: 21px;
+  --od-h3: 18.2px;
+  --od-h4: 16.8px;
+  --od-h5: 15.4px;
+  --od-record-title: 28px;
+
+  /* 8. Spacing */
+  --od-space-1: 4px;
+  --od-space-2: 8px;
+  --od-space-3: 16px;
+  --od-space-4: 24px;
+  --od-space-5: 48px;
+  --od-horizontal-padding: 16px;
+  --od-form-spacing-unit: 5px;
+  --od-dropdown-pad-x: 20px;
+  --od-dropdown-pad-y: 3px;
+  --od-dropdown-max-height: 70vh;
+
+  /* 9. Radii, borders, shadows, motion */
+  --od-radius: 4px;
+  --od-radius-sm: 3px;
+  --od-radius-lg: 6px;
+  --od-radius-xl: 12px;
+  --od-radius-pill: 999px;
+  --od-border-width: 1px;
+  --od-border: var(--od-border-width) solid var(--od-border-color);
+  --od-focus-ring: 0 0 0 2px var(--od-brand);
+
+  /* Odoo derives shadows from one colour. These two steps are derived, not
+     copied: check scss/ in the source if pixel-exact shadows matter. */
+  --od-shadow-sm: 0 2px 8px rgba(48, 48, 48, 0.12);
+  --od-shadow-md: 0 8px 24px rgba(48, 48, 48, 0.18);
+
+  --od-ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --od-ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --od-duration-fast: 120ms;
+  --od-duration: 200ms;
+  --od-duration-modal: 400ms;
+
+  /* 10. Navbar */
+  --od-navbar-height: 46px;
+  --od-navbar-pad-y: 10px;
+  --od-navbar-bg: var(--od-brand);
+  --od-navbar-entry-height: 26px;
+  --od-navbar-entry-pad-x: 8px;
+  --od-navbar-entry-radius: var(--od-radius);
+  --od-navbar-entry-color: rgba(255, 255, 255, 0.9);
+  --od-navbar-entry-color-hover: #FFFFFF;
+  --od-navbar-entry-bg-hover: rgba(0, 0, 0, 0.08);
+  --od-navbar-entry-font-size: 14px;
+  --od-navbar-brand-font-size: 1.2em;
+  --od-navbar-badge-size: 11px;
+  --od-navbar-badge-pad: 4px;
+  --od-navbar-badge-bg: var(--od-success);
+
+  /* Light navbar variant, what the shipped 20.0 screenshots render */
+  --od-navbar-light-bg: #FFFFFF;
+  --od-navbar-light-entry-color: #212529;
+  --od-navbar-light-entry-bg-hover: #F8F9FA;
+  --od-navbar-light-active-color: var(--od-action);
+  --od-navbar-light-border: var(--od-border-color);
+
+  /* 11. Control panel, breadcrumb, search, pager */
+  --od-cp-bg: #FFFFFF;
+  --od-cp-border: var(--od-border);
+  --od-cp-pad-x: 12px;
+  --od-cp-pad-top: 8px;
+  --od-cp-pad-bottom: 8px;
+  --od-cp-gap: 12px;
+  --od-breadcrumb-font-size: 13px;
+  --od-breadcrumb-pad-x: 4px;
+  --od-search-height: 32px;
+  --od-search-radius: var(--od-radius);
+  --od-search-facet-max-width: 16rem;
+  --od-search-icon-size: 14px;
+  --od-pager-font-size: 13px;
+
+  /* 12. List view */
+  --od-table-cell-pad-x: 12px;
+  --od-table-cell-pad-y: 8px;
+  --od-table-cell-pad-x-sm: 5px;
+  --od-table-cell-pad-y-sm: 8px;
+  --od-list-row-height: calc(var(--od-font-size-base) * var(--od-line-height) + var(--od-table-cell-pad-y-sm) * 2 + 1px);
+  --od-list-header-font-size: 13px;
+  --od-list-header-color: var(--od-gray-700);
+  --od-list-border: var(--od-border);
+  --od-list-hover-bg: #F8F9FB;
+  --od-list-selected-bg: #E9ECEF;
+
+  /* 13. Form view, sheet, status bar, smart buttons */
+  --od-form-sheet-max-width: 1400px;
+  --od-form-renderer-max-width: 2600px;
+  --od-form-sheet-min-width: 990px;
+  --od-form-sheet-pad-y: 24px;
+  --od-form-sheet-pad-x: 16px;
+  --od-form-picture-size: 90px;
+  --od-statusbar-height: 33px;
+  --od-statusbar-arrow: 0.75em;
+  --od-statbutton-height: 44px;
+  --od-statbutton-spacing: 6px;
+
+  /* 14. Chatter */
+  --od-chatter-width: 530px;
+  --od-chatter-bg: #F9FAFB;
+  --od-chatter-border: var(--od-border);
+  --od-avatar-size: 32px;
+
+  /* 15. Kanban */
+  --od-kanban-column-width: 320px;
+  --od-kanban-column-width-sm: 300px;
+  --od-kanban-gutter: 8px;
+  --od-kanban-card-margin: 8px;
+  --od-kanban-color-bar: 3px;
+  --od-kanban-progress-height: 20px;
+  --od-kanban-image: 64px;
+  --od-kanban-image-fill: 95px;
+  --od-kanban-bg: var(--od-gray-100);
+
+  /* 16. Calendar, pivot, graph */
+  --od-calendar-today: var(--od-danger);
+  --od-calendar-weekend-bg: rgba(0, 0, 0, 0.02);
+  --od-calendar-chip-height: 20px;
+  --od-calendar-chip-radius: var(--od-radius-sm);
+  --od-calendar-day-header: 11px;
+  --od-pivot-measure-bg: var(--od-action);
+  --od-pivot-toggle-size: 14px;
+
+  /* 17. Dialogs, dropdowns, toasts */
+  --od-modal-sm: 460px;
+  --od-modal-md: 620px;
+  --od-modal-lg: 980px;
+  --od-toast-duration: 4000ms;
+
+  /* 18. Breakpoints, for JS: use the literals in @media */
+  --od-bp-sm: 576px;
+  --od-bp-md: 768px;
+  --od-bp-lg: 992px;
+  --od-bp-xl: 1200px;
+  --od-bp-xxl: 1400px;
+}
+
+/* Community edition brand: $o-community-color: #71639e */
+[data-brand="community"] {
+  --od-brand: #71639E;
+  --od-brand-hover: #66598E;
+  --od-brand-active-border: #5A4F7E;
+  --od-link: #6B5E96;
+  --od-component-active-bg-brand: #DDDBE8;
+}
+
+/* Light navbar, matching the shipped 20.0 screenshots */
+[data-navbar="light"] {
+  --od-navbar-bg: var(--od-navbar-light-bg);
+  --od-navbar-entry-color: var(--od-navbar-light-entry-color);
+  --od-navbar-entry-color-hover: #000000;
+  --od-navbar-entry-bg-hover: var(--od-navbar-light-entry-bg-hover);
+  --od-navbar-entry-color-active: var(--od-navbar-light-active-color);
+  --od-navbar-border-bottom: var(--od-navbar-light-border);
+}
+
+/* Dark scheme, optional and approximate.
+   Odoo 20 keeps the scheme in a color_scheme cookie. Surfaces here are a
+   reasonable dark set, not copied values; the chart palette is the exact
+   dark one from colors.js. */
+[data-theme="dark"] {
+  --od-bg-view: #1E1F22;
+  --od-bg-app: #17181A;
+  --od-bg-chatter: #202124;
+  --od-border-color: #3A3B41;
+  --od-text: #E4E4E5;
+  --od-text-heading: #FFFFFF;
+  --od-text-muted: rgba(228, 228, 229, 0.7);
+  --od-list-hover-bg: #26272B;
+  --od-chart-1: #479FFF;
+  --od-chart-2: #E35D71;
+  --od-chart-3: #02C4A6;
+  --od-chart-4: #F08532;
+  --od-chart-5: #6760D5;
+  --od-chart-6: #F6BB3C;
+  --od-chart-grid: rgba(255, 255, 255, 0.15);
+  --od-chart-label: #E4E4E5;
+  --od-chart-nodata: #3A3B41;
+}
+
+/* ============================================================================
+   Usage, four examples (structure only, styling left to the build)
+
+   .app-navbar {
+     height: var(--od-navbar-height);
+     padding: var(--od-navbar-pad-y) var(--od-horizontal-padding);
+     background: var(--od-navbar-bg);
+     color: var(--od-navbar-entry-color);
+     font-size: var(--od-navbar-entry-font-size);
+   }
+
+   .control-panel {
+     background: var(--od-cp-bg);
+     border-bottom: var(--od-cp-border);
+     padding: var(--od-cp-pad-top) var(--od-cp-pad-x) var(--od-cp-pad-bottom);
+     gap: var(--od-cp-gap);
+   }
+
+   .list-row {
+     height: var(--od-list-row-height);
+     border-bottom: var(--od-list-border);
+   }
+   .list-row:hover { background: var(--od-list-hover-bg); }
+
+   .status-pill {
+     background: var(--od-tag-11-bg);
+     color: var(--od-tag-11-text);
+     border-radius: var(--od-radius-pill);
+     font-size: var(--od-font-size-xs);
+   }
+
+   Switching editions: <html data-brand="community">
+   Light navbar:      <html data-navbar="light">
+   Dark scheme:       <html data-theme="dark">
+   ========================================================================== */

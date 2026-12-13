@@ -1,0 +1,59 @@
+{
+  "appName": "CIDG",
+  "tagline": "Creative Interior Design Group",
+  "footer": "نسخة أوفلاين · صلاحية دائمة",
+  "tenant": "DMO",
+  "publicKeyJwk": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "XsQ41H1cJVywUyZl1H4OQg_suMIC9iB6tLb7tyFynCU",
+    "y": "6j_3hYRIQi5g3ibMx1Z9PPyAlhYdYajiWOOo9KpGgPk"
+  },
+  "logo": "assets/cidg.svg",
+  "colors": {
+    "brand": "#8c1d21",
+    "brand2": "#f0c987",
+    "bg": "#f6f4f2",
+    "accent": "#8c1d21",
+    "ink": "#2a1a1b"
+  },
+  "wording": {
+    "loginTitle": "كود الدخول",
+    "loginButton": "دخول"
+  },
+  "modules": [
+    "dashboard",
+    "invoices",
+    "customers",
+    "inventory",
+    "purchases",
+    "reports",
+    "users",
+    "branding",
+    "sync"
+  ],
+  "permissions": [
+    "dashboard.view",
+    "customer.view",
+    "customer.edit",
+    "customer.delete",
+    "invoice.view",
+    "invoice.edit",
+    "invoice.delete",
+    "invoice.void",
+    "payment.create",
+    "item.view",
+    "item.edit",
+    "item.cost",
+    "stock.move",
+    "purchase.view",
+    "purchase.edit",
+    "supplier.edit",
+    "report.view",
+    "report.profit",
+    "user.manage",
+    "settings.edit"
+  ],
+  "dashboards": {},
+  "relayUrl": ""
+}

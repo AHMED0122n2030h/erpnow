@@ -1,0 +1,55 @@
+name: Build ERPNOW Desktop installers
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['desktop-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build 64-bit installer
+        run: npx electron-builder --win nsis --x64
+
+      - name: Build 32-bit installer
+        run: npx electron-builder --win nsis --ia32 --config.electronVersion=22.3.27
+
+      - name: List artefacts
+        run: dir dist
+
+      - name: Publish release with both installers
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: desktop-v1
+          name: ERPNOW Desktop v1.0.0
+          body: "Windows installers: 64-bit (Windows 10 1809+ / 11) and 32-bit (Windows 7 SP1+)."
+          files: |
+            desktop/dist/*.exe
+          fail_on_unmatched_files: true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: erpnow-desktop-installers
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.blockmap
+          if-no-files-found: error
+          retention-days: 30

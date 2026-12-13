@@ -1,0 +1,55 @@
+{
+  "name": "erpnow-desktop",
+  "productName": "ERPNOW",
+  "version": "1.0.0",
+  "description": "ERPNOW — نظام إدارة أعمال أوفلاين، هويته من ملف براندنج محلي",
+  "main": "main.js",
+  "author": "ERPNOW",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "app.erpnow.desktop",
+    "productName": "ERPNOW",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "branding.default.json",
+      "renderer/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "ERPNOW",
+      "artifactName": "${productName}-Setup-${version}-${arch}.exe"
+    },
+    "compression": "store",
+    "electronLanguages": [
+      "en-US",
+      "ar"
+    ]
+  }
+}
